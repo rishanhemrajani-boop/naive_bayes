@@ -1,10 +1,3 @@
-#!/usr/bin/env python3
-"""Train a course-style multinomial Naive Bayes classifier for election-discourse labels.
-
-The model uses a bag-of-words representation, class priors, conditional word
-probabilities with add-alpha smoothing, and log-probability scores. Unknown
-validation/test words are ignored, following the course Naive Bayes slides.
-"""
 
 from __future__ import annotations
 
@@ -60,7 +53,6 @@ def parse_args() -> argparse.Namespace:
 
 
 def tokenize(text: str) -> list[str]:
-    """Match the MLP preprocessing: remove normalized handles/URLs and retain contractions."""
     cleaned = text.lower().replace("<user>", " ").replace("<url>", " ")
     return TOKEN_PATTERN.findall(cleaned)
 
@@ -92,7 +84,6 @@ def read_rows(path: Path, split_column: str, exclude_review: bool) -> dict[str, 
 
 
 class MultinomialNaiveBayes:
-    """Multinomial NB implemented from counts, not through an external ML library."""
 
     def __init__(self, alpha: float) -> None:
         self.alpha = alpha
